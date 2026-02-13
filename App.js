@@ -11,6 +11,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function App() {
   const [amount, setAmount] = useState("");
+  const [remark, setRemark] = useState("");
+
   const [type, setType] = useState("expense");
   const [transactions, setTransactions] = useState([]);
 
@@ -32,14 +34,18 @@ export default function App() {
     if (!amount) return;
 
     const newTransaction = {
-      id: Date.now().toString(),
-      amount: parseFloat(amount),
-      type,
-    };
+  id: Date.now().toString(),
+  amount: parseFloat(amount),
+  type,
+  remark: remark || "No remark",
+};
+
 
     const updated = [newTransaction, ...transactions];
     saveTransactions(updated);
     setAmount("");
+    setRemark("");
+
   };
 
   const deleteTransaction = (id) => {
@@ -64,6 +70,13 @@ export default function App() {
         value={amount}
         onChangeText={setAmount}
       />
+      <TextInput
+  style={styles.input}
+  placeholder="Enter remark (e.g., Food, Salary)"
+  value={remark}
+  onChangeText={setRemark}
+/>
+
 
       <View style={styles.row}>
         <TouchableOpacity
@@ -97,8 +110,10 @@ export default function App() {
             onPress={() => deleteTransaction(item.id)}
           >
             <Text style={styles.cardText}>
-              {item.type.toUpperCase()} ₹ {item.amount}
-            </Text>
+  {item.type.toUpperCase()} ₹ {item.amount}
+</Text>
+<Text style={styles.remarkText}>{item.remark}</Text>
+
           </TouchableOpacity>
         )}
       />
@@ -174,4 +189,15 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "bold",
   },
+  cardText: {
+  fontSize: 16,
+  fontWeight: "bold",
+},
+
+remarkText: {
+  fontSize: 12,
+  color: "#555",
+  marginTop: 4,
+},
+
 });
